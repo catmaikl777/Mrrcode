@@ -12,7 +12,7 @@ const calls=[];
 const ctx={imageSmoothingEnabled:true,drawImage:(...a)=>calls.push(['draw',...a]),save:()=>calls.push(['save']),restore:()=>calls.push(['restore']),translate:(...a)=>calls.push(['translate',...a]),scale:(...a)=>calls.push(['scale',...a])};
 const img={complete:true,naturalWidth:64,naturalHeight:32};
 let now=1000;
-const c={state:{sprites:[{name:'hero',img}]},Engine:{camera:{x:10,y:20},startTime:1000},performance:{now:()=>now},gctx:ctx,numArg:(v,d=0)=>v==null?d:Number(v),drawPlaceholder:()=>{throw Error('placeholder');},N:(n,f)=>c[n]=f};
+const c={state:{sprites:[{name:'hero',img}]},Engine:{camera:{x:10,y:20},startTime:1000},performance:{now:()=>now},gctx:ctx,numArg:(v,d=0)=>v==null?d:Number(v),camX:()=>c.Engine.camera.x,camY:()=>c.Engine.camera.y,drawPlaceholder:()=>{throw Error('placeholder');},N:(n,f)=>c[n]=f};
 vm.createContext(c);vm.runInContext(helper+'\n'+lookup+'\n'+sprite+'\n'+anim,c);
 for(const fx of [false,true])for(const fy of [false,true]){
   for(const animated of [false,true]){
@@ -26,7 +26,7 @@ for(const fx of [false,true])for(const fy of [false,true]){
 }
 calls.length=0;c.sprite(['hero',0,0]);assert.deepEqual(calls[0].slice(6),[-10,-20,64,32]);
 // Test the actual exported functions against the same Canvas contract.
-const e={ctx,images:{hero:img},cameraOffset:{x:10,y:20},performance:{now:()=>1125},startTime:1000};
+const e={ctx,images:{hero:img},spriteFrames:{},cameraOffset:{x:10,y:20},mrrCamX:()=>10,mrrCamY:()=>20,performance:{now:()=>1125},startTime:1000};
 vm.createContext(e);vm.runInContext(helper+'\n'+take(/function spriteImage\(name\)\{[^\n]+\}/)+'\n'+take(/function sprite\(name[^\n]+\}/)+'\n'+take(/function spriteAnim\(name[^\n]+\}/),e);
 for(const fx of [false,true])for(const fy of [false,true])for(const animated of [false,true]){
  calls.length=0;e[animated?'spriteAnim':'sprite'](...(animated?['hero.png',100,80,64,32,32,32,8,fx,fy]:['hero.png',100,80,64,32,fx,fy]));

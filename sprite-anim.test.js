@@ -17,6 +17,7 @@ const context = {
   performance: {now: () => now},
   gctx: {drawImage: (...args) => drawn.push(args), imageSmoothingEnabled: true},
   numArg: (value, fallback = 0) => value == null ? fallback : Number(value),
+  camX: () => 0, camY: () => 0,
   drawPlaceholder: () => { throw new Error('unexpected missing sprite placeholder'); },
   N: (name, fn) => { context.anim = fn; }
 };

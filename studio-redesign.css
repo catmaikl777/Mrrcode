@@ -1,0 +1,143 @@
+/* MrrCode / Atelier. Final presentation layer; no engine or project state changes. */
+:root {
+ --st-bg:#111216;--st-panel:#191b21;--st-soft:#20232b;--st-edge:#343844;--st-text:#f0f1f5;--st-muted:#acb2c1;--st-accent:#b6a3ff;--st-ink:#20183d;--st-editor:#14161c;
+}
+body.mrr-midnight{--st-bg:#10151f;--st-panel:#182130;--st-soft:#222e41;--st-edge:#3a4c65;--st-text:#edf3fc;--st-muted:#adbed5;--st-accent:#95bcff;--st-ink:#15233b;--st-editor:#121b29}
+body.mrr-graphite{--st-bg:#141516;--st-panel:#1e2022;--st-soft:#292c2f;--st-edge:#43484d;--st-text:#f2f2ef;--st-muted:#b8bcbf;--st-accent:#e7c189;--st-ink:#302515;--st-editor:#181a1c}
+body.mrr-sunset{--st-bg:#1c1519;--st-panel:#281f25;--st-soft:#372a32;--st-edge:#59434f;--st-text:#fbecf2;--st-muted:#cfb5c1;--st-accent:#ffa98f;--st-ink:#3c201a;--st-editor:#21191e}
+body.mrr-light{--st-bg:#f1f0ec;--st-panel:#fdfcf9;--st-soft:#e9e7e1;--st-edge:#cccac3;--st-text:#26272d;--st-muted:#62636c;--st-accent:#5846b6;--st-ink:#ffffff;--st-editor:#fdfcf9}
+body.mrr-light.mrr-mist{--st-bg:#edf2ef;--st-panel:#fbfdfb;--st-soft:#e0eae4;--st-edge:#bccfc3;--st-text:#21392d;--st-muted:#526b5d;--st-accent:#27684c;--st-ink:#ffffff;--st-editor:#f8fcf9}
+html body.mrr-studio {
+ --bg:var(--st-bg);--panel:var(--st-panel);--panel2:var(--st-soft);--surface:var(--st-soft);--border:var(--st-edge);--border2:var(--st-edge);--border-soft:var(--st-edge);--border-strong:var(--st-muted);--text:var(--st-text);--text-strong:var(--st-text);--muted:var(--st-muted);--muted-2:var(--st-muted);--accent:var(--st-accent);--accent-hi:var(--st-accent);--accent-soft:var(--st-soft);--accent-softer:var(--st-soft);--cyan:var(--st-accent);--mrr-editor-bg:var(--st-editor);--mrr-primary-ink:var(--st-ink);--mrr-gutter-ink:var(--st-muted);--font-ui:system-ui,-apple-system,'Segoe UI',sans-serif;--font-code:Consolas,'Cascadia Code',monospace;
+ background:var(--st-bg)!important;color:var(--st-text);padding-left:208px;
+}
+.mrr-studio::before,.mrr-studio::after,.mrr-studio header::after,
+.mrr-studio .logo-mark::before,.mrr-studio .logo-mark::after,
+.mrr-studio #mrrCodeSidebar::before,.mrr-studio #mrrCodeSidebar::after,
+.mrr-studio .panel-head b::after,.mrr-studio .mrr-cat,.mrr-studio .mrr-cat-paw {display:none!important}
+html body.mrr-studio header{min-height:72px;padding:12px 24px;gap:16px;background:var(--st-bg)!important;box-shadow:none!important;backdrop-filter:none;border-bottom:1px solid var(--st-edge);flex-wrap:nowrap}
+.mrr-studio .logo{display:flex!important;position:fixed;top:24px;left:20px;font:600 18px var(--font-ui);gap:10px;letter-spacing:-.04em;align-items:center}
+.mrr-studio .logo small{display:none!important}
+.mrr-studio .logo-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--st-accent)!important;color:var(--st-ink)!important;border:0;box-shadow:none!important;font:600 19px var(--font-ui)}
+html body.mrr-studio .tabs{position:fixed;inset:0 auto 0 0;width:208px;max-width:none;padding:96px 12px 24px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;background:var(--st-panel)!important;border:0;border-right:1px solid var(--st-edge);border-radius:0;box-shadow:none;z-index:0;overflow:auto}
+html body.mrr-studio .tab-btn{display:flex;align-items:center;justify-content:flex-start;flex:none;width:100%;min-height:48px;height:48px;padding:0 16px;gap:12px;border:0;border-radius:6px;background:transparent;color:var(--st-muted);font:600 14px var(--font-ui);box-shadow:none!important;transform:none}
+.mrr-studio .tab-btn::before,.mrr-studio .tab-btn::after{display:none!important}
+html body.mrr-studio .tab-btn.active{background:var(--st-soft)!important;color:var(--st-accent)!important;box-shadow:inset 3px 0 var(--st-accent)!important}
+html body.mrr-studio .tab-btn:hover{background:var(--st-soft);color:var(--st-text)}
+.mrr-studio .tab-btn .mrr-ic{width:20px;height:20px}
+.mrr-studio #mrrRailBrand,.mrr-studio #mrrRailStatus{display:none!important}
+html body.mrr-studio #mrrHeaderContext{display:flex!important;min-width:0;font-size:13px;gap:8px}
+.mrr-studio #mrrHeaderContext b{display:none}.mrr-studio #mrrHeaderContext .mhc-sep{display:none}.mrr-studio #mrrHeaderFile{color:var(--st-muted)}.mrr-studio #mrrHeaderTab{color:var(--st-text)}
+html body.mrr-studio .run-controls{margin-left:auto;width:auto;gap:8px;flex:none}
+.mrr-studio #runStatus{display:none!important}.mrr-studio .save-status{font-size:12px;background:none!important;border:0;box-shadow:none}
+html body.mrr-studio main{max-width:1600px;margin:0 auto;padding:32px 32px 48px}
+html body.mrr-studio .btn,html body.mrr-studio .btn.mini,html body.mrr-studio select.sel,html body.mrr-studio .editor-tools summary{height:40px;min-height:40px;border-radius:6px;border:1px solid var(--st-edge);padding:0 12px;font:600 12px var(--font-ui);background:var(--st-panel);color:var(--st-text);box-shadow:none!important;text-shadow:none;transform:none!important;filter:none!important}
+html body.mrr-studio .btn:hover:not(:disabled),html body.mrr-studio .editor-tools summary:hover{background:var(--st-soft);border-color:var(--st-muted);color:var(--st-text)}
+html body.mrr-studio .btn.primary{background:var(--st-accent)!important;color:var(--st-ink)!important;border-color:var(--st-accent)!important}
+html body.mrr-studio .btn.ai{background:var(--st-soft)!important;color:var(--st-accent)!important;border-color:var(--st-edge)!important}
+html body.mrr-studio .btn.stop{background:var(--st-panel)!important;color:var(--red)!important;border-color:var(--st-edge)!important}
+html body.mrr-studio .btn.ghost{background:transparent}
+.mrr-studio .btn:disabled{opacity:.4}
+html body.mrr-studio .panel,html body.mrr-studio #mrrCodeSidebar{background:var(--st-panel)!important;border:1px solid var(--st-edge);border-radius:8px;box-shadow:none!important}
+html body.mrr-studio .panel-head{background:transparent!important;padding:16px 20px;min-height:56px;border-bottom:1px solid var(--st-edge);font-size:14px}
+.mrr-studio .panel-head b{font-weight:600}.mrr-studio .panel-head b::before{display:none!important}
+html body.mrr-studio #tab-code.active{display:grid;grid-template-columns:208px minmax(0,1fr);gap:16px;align-items:stretch}
+html body.mrr-studio #mrrCodeSidebar{display:flex;grid-column:1;padding:16px;gap:20px;min-width:0;align-self:stretch;max-height:none}
+.mrr-studio #mrrCodeMain{min-width:0}
+.mrr-studio .mrr-side-kicker,.mrr-studio .mrr-side-title{font:600 12px var(--font-ui);text-transform:none;letter-spacing:0;color:var(--st-muted)}
+.mrr-studio .mrr-side-project{font:600 16px var(--font-ui);margin-top:8px;color:var(--st-text)}
+.mrr-studio .mrr-side-file,.mrr-studio .mrr-side-fn{background:transparent!important;border-radius:4px;box-shadow:none!important;color:var(--st-text)}
+.mrr-studio .mrr-side-actions{margin-top:auto!important;gap:8px}
+html body.mrr-studio .code-toolbar{padding:0;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+html body.mrr-studio .editor-file-context .file-chip{background:transparent;border:0;padding:0;height:40px}
+.mrr-studio .editor-file-context .chip{display:none!important}
+html body.mrr-studio .palette{background:transparent!important;border:0;border-top:1px solid var(--st-edge);border-bottom:1px solid var(--st-edge);border-radius:0;padding:8px 0;margin-bottom:12px}
+html body.mrr-studio .pal-btn{background:transparent;border:0;border-radius:4px;height:36px;min-width:36px;color:var(--st-muted);font:13px var(--font-code)}
+html body.mrr-studio .pal-btn:hover{background:var(--st-soft);color:var(--st-text)}
+html body.mrr-studio .editor-wrap{height:clamp(380px,60dvh,850px);border:1px solid var(--st-edge);border-radius:6px;box-shadow:none}
+html body.mrr-studio .gutter,html body.mrr-studio .editor-area{background:var(--st-editor)!important}
+.mrr-studio .gutter-inner{color:var(--st-muted)!important}
+html body.mrr-studio .code-status{background:transparent!important;border:0;box-shadow:none;padding:8px 0;color:var(--st-muted)}
+html body.mrr-studio .editor-tools-menu{background:var(--st-panel);border-color:var(--st-edge);border-radius:8px;box-shadow:0 16px 40px #0004}
+.mrr-studio .rail-tools{position:relative}.mrr-studio .rail-tools .editor-tools-menu{left:0;right:auto;z-index:220}
+html body.mrr-studio .files-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+html body.mrr-studio .files-main{border:0;background:transparent!important;padding:0;gap:12px;overflow:visible}
+html body.mrr-studio .files-main>.panel-head{margin:0 0 16px!important;padding:0 0 24px;min-height:64px;border-bottom:1px solid var(--st-edge)}
+.mrr-studio .files-main>.panel-head b{font-size:28px;letter-spacing:-.04em}.mrr-studio .files-main>.panel-head span{font-size:12px}
+html body.mrr-studio .files-main h4{font:600 13px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--st-muted);margin:20px 0 0}
+html body.mrr-studio .file-row{background:var(--st-panel)!important;border:1px solid var(--st-edge);border-radius:6px;padding:16px;box-shadow:none!important;min-height:76px}
+html body.mrr-studio .file-row.active{border-left:3px solid var(--st-accent)}
+html body.mrr-studio .fr-icon{color:var(--st-text)!important;filter:grayscale(1)}
+html body.mrr-studio .fr-name{color:var(--st-text);font-size:14px}.mrr-studio .fr-meta{color:var(--st-muted)}
+html body.mrr-studio .empty-note{background:transparent!important;border:1px dashed var(--st-edge);padding:24px;color:var(--st-muted);border-radius:6px}
+html body.mrr-studio .files-info{background:transparent!important;border:0;border-left:1px solid var(--st-edge);border-radius:0;box-shadow:none;padding:0 0 0 24px;color:var(--st-muted);font-size:13px;line-height:1.7}
+html body.mrr-studio .files-info p::before{display:none}.mrr-studio .files-info p:first-child{font-size:16px;color:var(--st-text)}
+html body.mrr-studio .project-actions{border-top:1px solid var(--st-edge);padding-top:16px;margin-top:20px;gap:24px}
+html body.mrr-studio .action-group h4{margin:0 0 12px}
+html body.mrr-studio .note{background:var(--st-soft);color:var(--st-muted);border:0;border-radius:4px}
+html body.mrr-studio .canvas-wrap{background:var(--st-panel)!important;padding:16px}
+html body.mrr-studio #consoleOut{background:var(--st-editor)!important;color:var(--st-text)}
+html body.mrr-studio .scene-side{padding:16px;gap:12px}.mrr-studio .scene-side h3{font-size:13px;letter-spacing:0;text-transform:none}
+html body.mrr-studio .obj-row{background:var(--st-soft);border:1px solid var(--st-edge);border-radius:4px;box-shadow:none}
+html body.mrr-studio .obj-row.selected{border-color:var(--st-accent)}
+html body.mrr-studio .help-nav,html body.mrr-studio .doc-section,html body.mrr-studio .api-group,html body.mrr-studio .ex-btn{background:var(--st-panel)!important;border-color:var(--st-edge);border-radius:8px;box-shadow:none}
+html body.mrr-studio .doc-section{padding:24px}.mrr-studio .doc-section h2{font-size:20px;color:var(--st-text)}
+html body.mrr-studio .doc-section p,html body.mrr-studio .changelog li{color:var(--st-muted);font-size:14px;line-height:1.7}
+html body.mrr-studio .doc-code{background:var(--st-editor);border-color:var(--st-edge)}
+html body.mrr-studio .sheet,html body.mrr-studio .sheet-head,html body.mrr-studio .ai-settings,html body.mrr-studio .ai-input,html body.mrr-studio .mrr-set-card,html body.mrr-studio .mrr-onb-card{background:var(--st-panel)!important;border-color:var(--st-edge);box-shadow:none;border-radius:8px}
+html body.mrr-studio .ai-msg.bot{background:var(--st-soft);border-color:var(--st-edge)}
+html body.mrr-studio .ai-msg.user{background:var(--st-accent);color:var(--st-ink)}
+html body.mrr-studio input:not([type=checkbox]):not([type=range]):not([type=color]),html body.mrr-studio .ai-input textarea{background:var(--st-editor);color:var(--st-text);border-color:var(--st-edge);border-radius:6px}
+html body.mrr-studio button:focus-visible,html body.mrr-studio summary:focus-visible,html body.mrr-studio select:focus-visible,html body.mrr-studio a:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px}
+.mrr-studio .mrb-head,.mrr-studio .mrb-palette,.mrr-studio .mrb-status{background:var(--st-panel)!important}
+.mrr-studio .mrb-stage{background:var(--st-editor)!important;background-image:none!important}
+@media(min-width:900px){html body.mrr-studio #tab-scene .scene-layout.mrr-layout-3{grid-template-columns:220px minmax(0,1fr);gap:16px;grid-template-areas:'side main' 'props main'}html body.mrr-studio #tab-scene .scene-props{position:static;max-height:none}}
+@media(min-width:641px) and (max-width:1179px){html body.mrr-studio{padding-left:88px}html body.mrr-studio .tabs{width:88px;padding:88px 8px 16px}html body.mrr-studio .tab-btn{height:64px;padding:8px 0;flex-direction:column;justify-content:center;gap:4px;font-size:11px}.mrr-studio .logo{left:28px}.mrr-studio .logo{font-size:0}.mrr-studio .save-status{display:none!important}html body.mrr-studio #mrrHeaderContext{display:none!important}html body.mrr-studio main{padding:24px}html body.mrr-studio #tab-code.active{grid-template-columns:176px minmax(0,1fr)}html body.mrr-studio .files-layout{grid-template-columns:minmax(0,1fr)}html body.mrr-studio .files-info{border-left:0;border-top:1px solid var(--st-edge);padding:24px 0 0}}
+@media(max-width:640px){
+ html body.mrr-studio{padding-left:0;padding-bottom:72px}
+ html body.mrr-studio header{min-height:60px;padding:8px 12px;gap:8px;flex-wrap:nowrap}
+ .mrr-studio .logo{position:static;font-size:0;gap:0}.mrr-studio .logo-mark{width:28px;height:28px;font-size:17px}
+ html body.mrr-studio #mrrHeaderContext,.mrr-studio .save-status{display:none!important}
+ html body.mrr-studio .tabs{position:fixed;inset:auto 0 0;width:100%;height:calc(64px + env(safe-area-inset-bottom));padding:4px 4px env(safe-area-inset-bottom);flex-direction:row;gap:0;z-index:250;border:0;border-top:1px solid var(--st-edge);overflow:visible}
+ html body.mrr-studio .tab-btn{flex:1;width:auto;height:56px;min-height:56px;flex-direction:column;justify-content:center;gap:4px;padding:4px;font-size:11px;border-radius:0}
+ html body.mrr-studio .tab-btn.active{box-shadow:inset 0 2px var(--st-accent)!important;background:transparent!important}
+ html body.mrr-studio .run-controls{gap:4px}
+ html body.mrr-studio .run-controls .btn{width:40px;min-width:40px;padding:0;height:44px;min-height:44px}
+ html body.mrr-studio #btnRun{width:76px}.mrr-studio #btnAI .btn-label,.mrr-studio #btnStop .btn-label{display:none!important}
+ html body.mrr-studio main{padding:16px 12px 24px}
+ html body.mrr-studio #tab-code.active{display:block}html body.mrr-studio #mrrCodeSidebar{display:none}
+ html body.mrr-studio .btn,html body.mrr-studio .btn.mini,html body.mrr-studio select.sel,html body.mrr-studio .editor-tools summary{height:44px;min-height:44px}
+ html body.mrr-studio .files-layout{display:flex;gap:24px}
+ html body.mrr-studio .files-main>.panel-head{display:flex;padding:4px 0 16px;margin-bottom:0!important;min-height:48px}
+ .mrr-studio .files-main>.panel-head b{font-size:24px}.mrr-studio .files-main>.panel-head span{display:none}
+ html body.mrr-studio .files-main h4{margin-top:16px}
+ html body.mrr-studio .file-row{padding:12px;gap:8px}
+ html body.mrr-studio .files-info{padding:8px 0;border:0}
+ html body.mrr-studio .empty-note{padding:16px}
+ html body.mrr-studio .editor-wrap,html body.mrr-studio #tab-code .editor-wrap{height:calc(100dvh - 340px);min-height:240px}
+ html body.mrr-studio .pal-btn{height:44px;min-width:44px}
+ html body.mrr-studio .editor-file-context{flex-basis:100%;min-width:0}
+ html body.mrr-studio #tab-scene .scene-main>.row-btns{flex-wrap:wrap;gap:8px;padding:8px!important}
+ html body.mrr-studio #tab-scene .scene-main>.row-btns .btn{flex:1 1 40%;font-size:12px}
+ html body.mrr-studio .obj-row .btn.mini{width:44px;min-width:44px}
+ html body.mrr-studio .doc-section{padding:16px}
+ html body.mrr-studio.code-focus header,html body.mrr-studio.code-focus .tabs{display:none!important}
+ html body.mrr-studio.code-focus #tab-code .editor-wrap{height:calc(100dvh - 190px)}
+}
+/* Final typography and mobile access to the original editor tools. */
+html body.mrr-studio,html body.mrr-studio button,html body.mrr-studio select,html body.mrr-studio summary{font-family:var(--font-ui)!important}
+html body.mrr-studio .files-main h4{font-size:13px!important;text-transform:none!important;letter-spacing:0!important}
+html body.mrr-studio .ftab,html body.mrr-studio .file-tabs{background:var(--st-panel)!important;color:var(--st-text);box-shadow:none}
+html body.mrr-studio .ftab.active{background:var(--st-soft)!important;color:var(--st-accent)}
+@media(max-width:640px){
+ html body.mrr-studio .run-controls .btn{width:44px;min-width:44px}
+ html body.mrr-studio #btnRun{width:44px;min-width:44px}
+ .mrr-studio #btnRun .btn-label{display:none!important}
+ html body.mrr-studio #mrrCodeSidebar{display:flex;padding:0;margin-bottom:12px;border:0;background:transparent!important}
+ html body.mrr-studio #mrrCodeSidebar>*:not(.rail-tools){display:none}
+ html body.mrr-studio #mrrCodeSidebar .rail-tools{display:block;margin:0}
+ html body.mrr-studio .ft-x{width:44px;min-width:44px;height:44px;min-height:44px}
+ html body.mrr-studio .mrr-onb-check label{min-height:44px;align-items:center}
+ html body.mrr-studio .mrr-onb-check input{width:24px;height:24px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.mrr-studio *{transition:none!important;animation:none!important}}
